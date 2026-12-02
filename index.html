@@ -4,34 +4,227 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f4f0" />
-    <title>Edda Shkurti — Data Engineer & Software Engineer</title>
+    <title>Edda Shkurti — Data Engineer &amp; Software Engineer</title>
     <meta
       name="description"
-      content="Edda Shkurti is a Computer Engineer and data builder creating reliable platforms, analytics systems, cloud products, and thoughtful software."
+      content="Edda Shkurti is a data and software engineer building reliable data platforms, analytics systems, and cloud products on Azure, Databricks and AWS."
     />
-    <meta property="og:title" content="Edda Shkurti — Data Engineer & Software Engineer" />
+    <link rel="canonical" href="https://eddashkurti.com/" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+    <meta property="og:site_name" content="Edda Shkurti" />
+    <meta property="og:title" content="Edda Shkurti — Data Engineer &amp; Software Engineer" />
     <meta
       property="og:description"
-      content="Computer Engineering student focused on data engineering, cloud platforms, and practical software."
+      content="Data and software engineer building reliable platforms, analytics systems, and cloud products — pipelines, data quality, and the software that makes data usable."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://personal-portfolio.tangy-squid-7373.chatgpt.site" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://eddashkurti.com/" />
+    <meta property="og:image" content="https://eddashkurti.com/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="Edda Shkurti — Data &amp; Software Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Edda Shkurti — Data Engineer &amp; Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Data and software engineer building reliable platforms, analytics systems, and cloud products."
+    />
+    <meta name="twitter:image" content="https://eddashkurti.com/og-image.png" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCKXCLVZ7W"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Edda Shkurti",
+        "url": "https://eddashkurti.com/",
+        "jobTitle": "Data & Software Engineer",
+        "email": "mailto:shkurtiedda@gmail.com",
+        "sameAs": ["https://github.com/eddashkurti"],
+        "knowsAbout": [
+          "Data Engineering",
+          "Python",
+          "PySpark",
+          "Databricks",
+          "Azure",
+          "AWS",
+          "React",
+          "SQL"
+        ]
       }
-      gtag("js", new Date());
-      gtag("config", "G-TCKXCLVZ7W");
     </script>
+
+    <!-- Analytics: loaded only after the visitor accepts. -->
+    <script>
+      (function () {
+        var KEY = "analytics-consent";
+        var ID = "G-TCKXCLVZ7W";
+        window.__analyticsConsent = null;
+        try {
+          window.__analyticsConsent = localStorage.getItem(KEY);
+        } catch (e) {}
+
+        function loadAnalytics() {
+          if (window.__gaLoaded) return;
+          window.__gaLoaded = true;
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () {
+            window.dataLayer.push(arguments);
+          };
+          gtag("js", new Date());
+          gtag("config", ID, { anonymize_ip: true });
+        }
+
+        window.setAnalyticsConsent = function (choice) {
+          window.__analyticsConsent = choice;
+          try {
+            localStorage.setItem(KEY, choice);
+          } catch (e) {}
+          if (choice === "granted") loadAnalytics();
+          var banner = document.getElementById("consent-banner");
+          if (banner) banner.parentNode.removeChild(banner);
+        };
+
+        if (window.__analyticsConsent === "granted") loadAnalytics();
+
+        document.addEventListener("DOMContentLoaded", function () {
+          if (window.__analyticsConsent !== null) {
+            var banner = document.getElementById("consent-banner");
+            if (banner) banner.parentNode.removeChild(banner);
+          }
+        });
+      })();
+    </script>
+
+    <style>
+      /* Fallback text and consent UI: plain CSS so both work before React runs. */
+      #static-fallback {
+        max-width: 62rem;
+        margin: 0 auto;
+        padding: 6rem 1.5rem 4rem;
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        color: #e9e8e0;
+        background: #101218;
+      }
+      #static-fallback h1 {
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        line-height: 1.05;
+        margin: 0 0 0.5rem;
+      }
+      #static-fallback .sf-role {
+        color: #d8ff3e;
+        font-size: 1.15rem;
+        margin: 0 0 1.75rem;
+      }
+      #static-fallback p {
+        max-width: 46rem;
+        line-height: 1.6;
+        color: #b9bcc4;
+      }
+      #static-fallback ul {
+        padding-left: 1.1rem;
+        line-height: 1.9;
+      }
+      #static-fallback a {
+        color: #d8ff3e;
+      }
+      #consent-banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 9999;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+        background: #101218;
+        color: #e9e8e0;
+        border-top: 1px solid #d8ff3e;
+        font-family: "DM Mono", ui-monospace, monospace;
+        font-size: 0.75rem;
+        line-height: 1.5;
+      }
+      #consent-banner p {
+        margin: 0;
+        max-width: 60ch;
+        color: #b9bcc4;
+      }
+      #consent-banner .consent-actions {
+        display: flex;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+      #consent-banner button {
+        font: inherit;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 999px;
+        border: 1px solid #d8ff3e;
+        background: transparent;
+        color: #d8ff3e;
+      }
+      #consent-banner button.accept {
+        background: #d8ff3e;
+        color: #101218;
+      }
+      #consent-banner button:focus-visible {
+        outline: 2px solid #ff6b3d;
+        outline-offset: 2px;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="static-fallback">
+        <h1>Edda Shkurti</h1>
+        <p class="sf-role">Data &amp; Software Engineer</p>
+        <p>
+          I build the connective tissue between raw data, useful software, and the people who need
+          to trust it — data platforms, analytics systems, and cloud products.
+        </p>
+        <h2>Selected work</h2>
+        <ul>
+          <li>
+            <a href="https://github.com/eddashkurti/NovaCart_Data_Platform">NovaCart Data Platform</a>
+            — Azure and Databricks medallion architecture with Delta Lake and quality checks.
+          </li>
+          <li>
+            <a href="https://github.com/eddashkurti/TechPoint_Data_Platform">TechPoint Data Platform</a>
+            — observable pipelines with schema contracts, quarantine, and lineage.
+          </li>
+          <li>
+            <a href="https://github.com/eddashkurti/PulseMetrics_SaaS_Analytics">PulseMetrics SaaS Analytics</a>
+            — retention, churn, and customer health built with DuckDB and Power BI.
+          </li>
+        </ul>
+        <h2>Contact</h2>
+        <p>
+          <a href="mailto:shkurtiedda@gmail.com">shkurtiedda@gmail.com</a> ·
+          <a href="https://github.com/eddashkurti">github.com/eddashkurti</a> ·
+          <a href="https://eddashkurti.com">eddashkurti.com</a>
+        </p>
+      </div>
+    </div>
+    <div id="consent-banner" role="region" aria-label="Analytics consent">
+      <p>
+        I use Google Analytics to see which parts of this site are useful. Nothing is collected
+        until you accept.
+      </p>
+      <div class="consent-actions">
+        <button type="button" onclick="setAnalyticsConsent('denied')">Decline</button>
+        <button type="button" class="accept" onclick="setAnalyticsConsent('granted')">Accept</button>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
