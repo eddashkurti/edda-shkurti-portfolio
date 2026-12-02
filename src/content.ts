@@ -40,8 +40,8 @@ export const softwareProjects = [
 export const experience = { role: "Data Engineering Trainee", company: "eXponent Data / Genpact", year: "2026", description: "Hands-on work across Python, SQL, Databricks, Spark, Delta Lake, data quality, ETL, cloud concepts, and medallion architecture." };
 
 export const toolkit = [
-  { number: "01", group: "Build", items: "Python · TypeScript · JavaScript · SQL" },
-  { number: "02", group: "Move data", items: "Databricks · PySpark · DuckDB · Delta Lake" },
-  { number: "03", group: "Operate", items: "Azure · AWS · S3 · Lambda · PostgreSQL" },
-  { number: "04", group: "Make it legible", items: "Streamlit · React · Power BI · GitHub Actions" },
+  { number: "01", group: "Build", items: ["Python", "TypeScript", "JavaScript", "SQL", "PHP", "Laravel", "React", "Vite", "Tailwind"] },
+  { number: "02", group: "Engineer data", items: ["PySpark", "Spark SQL", "Delta Lake", "DuckDB", "Databricks", "ETL/ELT", "Data Modeling", "Data Quality"] },
+  { number: "03", group: "Operate", items: ["Azure", "AWS", "S3", "Lambda", "PostgreSQL", "SQL Server", "Docker", "Linux", "Unity Catalog"] },
+  { number: "04", group: "Develop & visualize", items: ["Streamlit", "Power BI", "TensorFlow.js", "Git", "GitHub Actions", "REST APIs", "pytest", "PHPUnit", "PHPStan"] },
 ];

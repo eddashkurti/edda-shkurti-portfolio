@@ -1,6 +1,6 @@
 # Edda Shkurti — Portfolio
 
-https://eddashkurti.vercel.app/
+https://eddashkurti.com
 
 Personal portfolio for Edda Shkurti, a Computer Engineering student focused on data engineering, cloud platforms, and practical software.
 

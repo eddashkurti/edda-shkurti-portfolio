@@ -845,8 +845,8 @@ h1 {
 
 .toolkit-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 2rem);
 }
 
 .toolkit-grid > div {
@@ -855,7 +855,7 @@ h1 {
   border-top: 2px solid var(--ink);
 }
 
-.toolkit-grid span {
+.toolkit-grid > div > span {
   color: var(--orange);
   font: 500 .7rem 'DM Mono', monospace;
 }
@@ -867,11 +867,22 @@ h1 {
 }
 
 .toolkit-grid p {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .3rem;
   margin-top: 1rem;
   color: #656a72;
   line-height: 1.5;
 }
 
+.toolkit-grid p span {
+  white-space: nowrap;
+}
+
+.toolkit-grid p span:not(:last-child)::after {
+  content: "·";
+  margin-left: .3rem;
+}
 
 /* ==========================================================
    CONTACT

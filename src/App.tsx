@@ -204,16 +204,16 @@ function About() {
       <div className="about-stamp about-stamp-left">ES<br /><span>BUILD / LEARN / REPEAT</span></div>
     </div>
     <div className="about-body">
-      <p className="about-lede">I’m Edda, a Computer Engineering student building at the intersection of data engineering, cloud infrastructure, and thoughtful product design.</p>
-      <p>I care about the parts that make software dependable: traceability, clean interfaces, useful defaults, and systems that explain themselves when something goes wrong.</p>
+      <p className="about-lede">I'm Edda, an engineer working across data, software, and AI.</p>
+      <p>I turn ideas into working systems, from data pipelines and applications to intelligent automation. Always curious, always building.</p>
       <dl className="about-spec">
-        <div><dt>Status</dt><dd><span className="about-pulse" aria-hidden="true" />Available for new work</dd></div>
+        <div><dt>Status</dt><dd><span className="about-pulse" aria-hidden="true" />AI Implementation Engineer - Ariatech</dd></div>
       </dl>
     </div>
   </section>;
 }
 
-function Toolkit() { return <section className="toolkit section"><div className="section-intro"><p className="eyebrow">04 / The instrument panel</p><h2>My current<br /><i>kit.</i></h2></div><div className="toolkit-grid">{toolkit.map((group) => <div key={group.group}><span>{group.number}</span><h3>{group.group}</h3><p>{group.items}</p></div>)}</div></section>; }
+function Toolkit() { return <section className="toolkit section"><div className="section-intro"><p className="eyebrow">04 / The instrument panel</p><h2>My current<br /><i>kit.</i></h2></div><div className="toolkit-grid">{toolkit.map((group) => <div key={group.group}><span>{group.number}</span><h3>{group.group}</h3><p>{group.items.map((item) => <span key={item}>{item}</span>)}</p></div>)}</div></section>; }
 
 function Contact() { return <section className="contact section" id="contact"><div className="contact-scene" aria-hidden="true"><ThreeScene kind="particles" /></div><div className="contact-kicker"><span>05 / Open channel</span><span>ONLINE / AVAILABLE</span></div><h2>Got a messy<br /><i>problem?</i></h2><p>Tell me what you’re trying to make clearer, faster, or more reliable.</p><div className="contact-links"><a href={`mailto:${profile.email}`}>Email me <Arrow /></a><a href={profile.github} target="_blank" rel="noreferrer">Find me on GitHub <Arrow /></a></div></section>; }
 
