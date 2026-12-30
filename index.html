@@ -1,230 +1,408 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f4f0" />
-    <title>Edda Shkurti — Data Engineer &amp; Software Engineer</title>
-    <meta
-      name="description"
-      content="Edda Shkurti is a data and software engineer building reliable data platforms, analytics systems, and cloud products on Azure, Databricks and AWS."
-    />
-    <link rel="canonical" href="https://eddashkurti.com/" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Edda Shkurti, software engineer</title>
+<meta name="description" content="Edda Shkurti is a software engineer in Kosovo, working with AI and data.">
+<link rel="canonical" href="https://eddashkurti.com/">
+<meta property="og:title" content="Edda Shkurti">
+<meta property="og:description" content="If I don't know how something works, it bothers me until I do.">
+<meta property="og:url" content="https://eddashkurti.com/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk&display=swap">
+<style>
+:root { --ink: #1a1a1a; --wrong: #9c2f1f; }
+* { box-sizing: border-box; }
+html { overflow-anchor: none; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 400 clamp(20px, 2.4vw, 26px)/1.5 "Hanken Grotesk", system-ui, sans-serif;
+}
+#page { position: relative; overflow: hidden; }
+#mistakes {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0; transition: opacity 1.2s;
+}
+main { position: relative; max-width: 27em; margin: 0 auto; padding: 14vh 24px; }
+h1 { display: inline; margin: 0; font: inherit; }
+.text { margin: 0 0 1.9em; transition: color 1.2s; text-wrap: pretty; }
+.wrong { color: var(--wrong); }
 
-    <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
-    <meta property="og:site_name" content="Edda Shkurti" />
-    <meta property="og:title" content="Edda Shkurti — Data Engineer &amp; Software Engineer" />
-    <meta
-      property="og:description"
-      content="Data and software engineer building reliable platforms, analytics systems, and cloud products — pipelines, data quality, and the software that makes data usable."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://eddashkurti.com/" />
-    <meta property="og:image" content="https://eddashkurti.com/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="627" />
-    <meta property="og:image:alt" content="Edda Shkurti — Data &amp; Software Engineer" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Edda Shkurti — Data Engineer &amp; Software Engineer" />
-    <meta
-      name="twitter:description"
-      content="Data and software engineer building reliable platforms, analytics systems, and cloud products."
-    />
-    <meta name="twitter:image" content="https://eddashkurti.com/og-image.png" />
+/* Words that do something */
+.do {
+  font: inherit; color: inherit; border: 0; margin: 0 -.1em; cursor: pointer;
+  background: #ececec; padding: .06em .22em; border-radius: 3px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  -webkit-tap-highlight-color: transparent;
+}
+.do:active { background: #d8d8d8; }
+#b-candle, #b-remove, #b-both, #b-aside { white-space: nowrap; }
 
-    <link rel="icon" type="image/svg+xml" href="/Edda.png" />
+/* Words that take you somewhere */
+a {
+  color: inherit; text-decoration: underline; text-decoration-color: #b8b8b8;
+  text-decoration-thickness: 1px; text-underline-offset: 5px; overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .do:hover { background: #dedede; }
+  a:hover { text-decoration-color: currentColor; }
+}
+.do:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Edda Shkurti",
-        "url": "https://eddashkurti.com/",
-        "jobTitle": "Data & Software Engineer",
-        "email": "mailto:shkurtiedda@gmail.com",
-        "sameAs": ["https://github.com/eddashkurti"],
-        "knowsAbout": [
-          "Data Engineering",
-          "Python",
-          "PySpark",
-          "Databricks",
-          "Azure",
-          "AWS",
-          "React",
-          "SQL"
-        ]
-      }
-    </script>
+#candle { display: block; width: 100%; height: 230px; overflow: visible; margin: 0 0 2.2em; }
+#candle .diamond { opacity: 0; }
+#candle.on .diamond { opacity: 1; animation: rise 2.8s ease-out infinite backwards; }
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(26px); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-34px); }
+}
 
-    <!-- Analytics: loaded only after the visitor accepts. -->
-    <script>
-      (function () {
-        var KEY = "analytics-consent";
-        var ID = "G-TCKXCLVZ7W";
-        window.__analyticsConsent = null;
-        try {
-          window.__analyticsConsent = localStorage.getItem(KEY);
-        } catch (e) {}
+#shelf {
+  display: flex; flex-wrap: wrap-reverse; align-items: flex-start; align-content: flex-start;
+  gap: 5px; min-height: 40px; margin: -1em 0 1.9em; border-bottom: 2px solid var(--ink);
+}
+#shelf i {
+  width: 30px; height: 38px; border: 2px solid var(--ink); border-bottom: 0;
+  animation: drop .35s cubic-bezier(.3, 0, .6, 1);
+}
+@keyframes drop { from { transform: translateY(-70px); } to { transform: none; } }
 
-        function loadAnalytics() {
-          if (window.__gaLoaded) return;
-          window.__gaLoaded = true;
-          var s = document.createElement("script");
-          s.async = true;
-          s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
-          document.head.appendChild(s);
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function () {
-            window.dataLayer.push(arguments);
-          };
-          gtag("js", new Date());
-          gtag("config", ID, { anonymize_ip: true });
-        }
+#subs-box { max-height: 0; overflow: hidden; transition: max-height .6s ease; }
+#subs-box.on { max-height: 320px; }
+#subs { display: block; width: 100%; margin: 0 0 2em; }
+#subs line { transition: stroke-dashoffset .9s ease; }
 
-        window.setAnalyticsConsent = function (choice) {
-          window.__analyticsConsent = choice;
-          try {
-            localStorage.setItem(KEY, choice);
-          } catch (e) {}
-          if (choice === "granted") loadAnalytics();
-          var banner = document.getElementById("consent-banner");
-          if (banner) banner.parentNode.removeChild(banner);
-        };
+#records {
+  display: flex; flex-wrap: wrap; gap: 0 1.1em;
+  margin: -1.2em 0 1.9em; padding-bottom: 1.7em;
+}
+#records span { transition: transform .6s ease, color .6s; }
+#records.on .bad { transform: translateY(1.5em); color: var(--wrong); }
 
-        if (window.__analyticsConsent === "granted") loadAnalytics();
+/* The ending on computers */
+#page.end #mistakes { opacity: 1; }
+#page.end .text:not(.keep) { color: #757575; }
+#page.end .keep { background: #fff; }
+#page.instant #subs-box { transition: none; }
+#final { margin: 0; }
 
-        document.addEventListener("DOMContentLoaded", function () {
-          if (window.__analyticsConsent !== null) {
-            var banner = document.getElementById("consent-banner");
-            if (banner) banner.parentNode.removeChild(banner);
-          }
-        });
-      })();
-    </script>
+/* The ending on phones */
+.phone { display: none; }
+#candle.upside .flame { transform: scaleY(-1); transform-box: fill-box; transform-origin: center; }
+#shelf i.upside { transform: rotate(180deg); }
+span.upside { display: inline-block; transform: rotate(180deg); }
+#candle.found .flame { stroke: var(--wrong); fill: var(--wrong); }
+#shelf.found i.upside { border-color: var(--wrong); background: var(--wrong); }
+span.found {
+  background: var(--wrong); color: #fff; padding: .06em .22em; border-radius: 3px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+#game {
+  position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
+  padding: 14px 24px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #d8d8d8;
+}
+#game[hidden] { display: none; }
 
-    <style>
-      /* Fallback text and consent UI: plain CSS so both work before React runs. */
-      #static-fallback {
-        max-width: 62rem;
-        margin: 0 auto;
-        padding: 6rem 1.5rem 4rem;
-        font-family: "Space Grotesk", system-ui, sans-serif;
-        color: #e9e8e0;
-        background: #101218;
+@media (pointer: coarse) {
+  .mouse { display: none; }
+  .phone { display: block; }
+}
+
+@media (max-width: 600px) {
+  main { padding-top: 56px; padding-bottom: 140px; }
+  #candle { height: 200px; }
+  #records { flex-wrap: nowrap; justify-content: space-between; gap: 0; }
+  #records .more { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+<canvas id="mistakes" aria-hidden="true"></canvas>
+<main>
+
+<div class="text"><h1>I'm Edda Shkurti, a software engineer in Kosovo, working with AI and data.</h1> If I don't know how something works, it bothers me until I do. Last time it was <span class="do" id="b-candle" role="button" tabindex="0" aria-pressed="false">a candle</span>. <span id="t-candle" aria-live="polite"></span></div>
+<svg id="candle" viewBox="0 0 120 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <g fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path class="flame" d="M60 46C38 74 40 104 60 104S82 74 60 46Z"/>
+    <path d="M60 94V120"/>
+    <path d="M32 120H88V238H32Z"/>
+    <path class="diamond" style="animation-delay:0s" d="M60 58l5 6-5 6-5-6Z"/>
+    <path class="diamond" style="animation-delay:.4s" d="M50 38l4 5-4 5-4-5Z"/>
+    <path class="diamond" style="animation-delay:.8s" d="M71 42l5 6-5 6-5-6Z"/>
+    <path class="diamond" style="animation-delay:1.2s" d="M61 24l4 5-4 5-4-5Z"/>
+    <path class="diamond" style="animation-delay:1.6s" d="M42 60l3 4-3 4-3-4Z"/>
+    <path class="diamond" style="animation-delay:2s" d="M80 66l3 4-3 4-3-4Z"/>
+    <path class="diamond" style="animation-delay:2.4s" d="M56 78l4 5-4 5-4-5Z"/>
+  </g>
+</svg>
+
+<p class="text">I'm like that with software too. If you're in a hurry, my code is on <a href="https://github.com/eddashkurti">GitHub</a> and I answer at <a href="mailto:shkurtiedda@gmail.com">shkurtiedda@gmail.com</a>.</p>
+
+<p class="text">At Aria Tech Group I trained models so a camera can <span class="do" id="b-add" role="button" tabindex="0">put products on the shelf</span>, and an order can <span class="do" id="b-remove" role="button" tabindex="0">take them off</span>. <span id="t-shelf" aria-live="polite"></span></p>
+<div id="shelf" aria-hidden="true"></div>
+
+<p class="text">In <a href="https://github.com/eddashkurti/PulseMetrics_SaaS_Analytics">PulseMetrics</a> I found 23 subscriptions that <span class="do" id="b-subs" role="button" tabindex="0" aria-pressed="false">ended before they began</span>. <span id="t-subs" class="wrong" aria-live="polite"></span> I left <span id="w-the">the</span> originals alone and wrote it down. The <a href="https://eddashkurti-pulsemetrics-saas-analytics-dashboardapp-gxmb71.streamlit.app/">dashboard is live</a>, go poke at it. It broke the day I was writing this page, so if it breaks for you, tell me.</p>
+<div id="subs-box"><svg id="subs" viewBox="0 0 560 190" aria-hidden="true"></svg></div>
+
+<p class="text">In <a href="https://github.com/eddashkurti/TechPoint_Data_Platform">TechPoint</a>, a spreadsheet's total didn't agree with its own rows. I didn't pick a winner. I <span class="do" id="b-both" role="button" tabindex="0" aria-pressed="false">show both</span>. <span id="t-both" aria-live="polite">Say the total is 230.</span></p>
+
+<p class="text">In <a href="https://github.com/eddashkurti/NovaCart_Data_Platform">NovaCart</a>, a bad record isn't deleted. It gets <span class="do" id="b-aside" role="button" tabindex="0" aria-pressed="false">set aside</span>, so someone can ask why. So far that's 198 out of 1.5 million.</p>
+<div id="records" aria-hidden="true">
+  <span>42</span><span>17</span><span class="bad">−3</span><span>58</span><span class="bad more">nothing</span><span class="more">26</span><span class="more">31</span><span class="bad">yesterday</span><span>64</span>
+</div>
+
+<p class="text">I studied computer <span id="w-word">engineering</span>, spent an internship at Genpact building data pipelines, and I'm a Databricks certified data engineer.</p>
+
+<p class="text keep phone">Now you try. I'll <span class="do" id="b-break" role="button" tabindex="0">break one thing on this page</span> and you find it.</p>
+
+<p class="text keep mouse">That's what I noticed in my work. You can also <span class="do" id="b-end" role="button" tabindex="0" aria-pressed="false">see everything this page noticed</span>.</p>
+<p class="text keep mouse" id="final" aria-live="polite"></p>
+
+</main>
+</div>
+
+<div id="game" hidden>
+  <span id="t-game" aria-live="polite"></span>
+  <button class="do" id="b-again" type="button"></button>
+  <button class="do" id="b-done" type="button">done</button>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const page = $('page');
+const SVG = 'http://www.w3.org/2000/svg';
+
+// Let the keyboard press the clickable words
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('span.do')) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+
+// Words that switch something on and off
+const set = {};
+function toggle(id, action) {
+  const button = $(id);
+  set[id] = on => { button.setAttribute('aria-pressed', on); action(on); };
+  button.onclick = () => set[id](button.getAttribute('aria-pressed') !== 'true');
+}
+
+// Source: Zhou and Su, University of St Andrews, 2011
+toggle('b-candle', on => {
+  $('candle').classList.toggle('on', on);
+  $('t-candle').textContent = on
+    ? 'Its flame makes about 1.5 million microscopic diamonds every second, then burns them up.' : '';
+});
+
+toggle('b-both', on => {
+  $('t-both').textContent = on
+    ? 'The total says 230. The rows, 100 and 70 and 45, say 215.' : 'Say the total is 230.';
+  $('t-both').className = on ? 'wrong' : '';
+});
+
+toggle('b-aside', on => $('records').classList.toggle('on', on));
+
+// The shelf
+const shelf = $('shelf');
+function countShelf() {
+  const n = shelf.children.length;
+  $('t-shelf').textContent = n === 0 ? 'The shelf is empty.'
+    : n === 1 ? 'There is 1 right now.' : `There are ${n} right now.`;
+}
+function addBox() {
+  if (shelf.children.length >= 40) { $('t-shelf').textContent = 'The shelf is full.'; return; }
+  shelf.appendChild(document.createElement('i'));
+  countShelf();
+}
+for (let i = 0; i < 4; i++) addBox();
+$('b-add').onclick = addBox;
+$('b-remove').onclick = () => { shelf.lastChild?.remove(); countShelf(); };
+
+// Real data: days each PulseMetrics subscription ended before it started
+const daysBackwards = [1, 3, 3, 4, 4, 4, 5, 6, 6, 6, 7, 8, 9, 12, 12, 13, 16, 23, 26, 29, 29, 33, 35];
+const longest = Math.max(...daysBackwards);
+function line(x1, x2, y, color) {
+  const l = document.createElementNS(SVG, 'line');
+  const attrs = { x1, x2, y1: y, y2: y, stroke: color, 'stroke-width': 3 };
+  for (const key in attrs) l.setAttribute(key, attrs[key]);
+  $('subs').appendChild(l);
+  return l;
+}
+const subs = daysBackwards.map((days, i) => {
+  const y = 8 + i * 7.6;
+  const length = days / longest * 530;
+  line(548, 558, y, '#1a1a1a');
+  const l = line(545, 545 - length, y, '#9c2f1f');
+  l.setAttribute('stroke-dasharray', `${length} 600`);
+  l.setAttribute('stroke-dashoffset', length);
+  l.style.transitionDelay = i * 35 + 'ms';
+  return { l, length };
+});
+toggle('b-subs', on => {
+  $('subs-box').classList.toggle('on', on);
+  subs.forEach(s => s.l.setAttribute('stroke-dashoffset', on ? 0 : s.length));
+  $('t-subs').textContent = on ? 'The worst one ended 35 days before it started.' : '';
+});
+
+// Phones: break one thing and let the visitor find it
+const flip = el => ({
+  el, on: () => el.classList.add('upside'), off: () => el.classList.remove('upside')
+});
+const breakable = [
+  flip($('candle')),
+  flip($('w-word')),
+  { el: $('w-the'), on: () => $('w-the').textContent = 'the the', off: () => $('w-the').textContent = 'the' },
+  { el: shelf,
+    on: () => { if (!shelf.children.length) addBox(); shelf.firstChild.classList.add('upside'); },
+    off: () => shelf.querySelector('.upside')?.classList.remove('upside') }
+];
+let broken = null, last = null, solved = false, startedAt = 0;
+
+function repair() {
+  if (!broken) return;
+  broken.off();
+  broken.el.classList.remove('found');
+  broken = null;
+}
+function breakSomething() {
+  repair();
+  const options = breakable.filter(b => b !== last);
+  // The first round is always the candle flame, so people get an easy win
+  broken = last = last ? options[Math.floor(Math.random() * options.length)] : breakable[0];
+  broken.on();
+  solved = false;
+  startedAt = Date.now();
+  $('t-game').textContent = 'Something is wrong now. Find it and tap it.';
+  $('b-again').textContent = 'I give up';
+  $('b-done').hidden = true;
+  $('game').hidden = false;
+}
+function reveal(message) {
+  solved = true;
+  broken.el.classList.add('found');
+  $('t-game').textContent = message;
+  $('b-again').textContent = 'again';
+  $('b-done').hidden = false;
+}
+$('b-break').onclick = e => { e.stopPropagation(); breakSomething(); };
+$('b-again').onclick = () => {
+  if (solved) { breakSomething(); return; }
+  broken.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  reveal('It was this one.');
+};
+$('b-done').onclick = () => { repair(); $('game').hidden = true; };
+page.addEventListener('click', e => {
+  if (!broken || solved) return;
+  if (broken.el.contains(e.target)) {
+    const seconds = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+    reveal(`You noticed. It took you ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.`);
+  } else if (!e.target.closest('a, .do')) {
+    $('t-game').textContent = 'Not that. Keep looking.';
+  }
+});
+
+// Computers: a six-weight model that learns to predict the mouse a moment ahead.
+// It starts from zero for every visitor. Nothing is stored or sent.
+const STEPS = 6, AHEAD = 3, EVERY = 55, RATE = 0.12, CLEARLY_WRONG = 40;
+const weights = Array(STEPS).fill(0);
+let mouse = null, path = [], pending = [], trail = [], misses = [];
+let guesses = 0, wrong = 0, ended = false;
+
+// Follow the mouse on the screen, so scrolling doesn't count as moving it
+page.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'touch') mouse = [e.clientX, e.clientY];
+});
+document.documentElement.addEventListener('pointerleave', () => {
+  mouse = null; path = []; pending = [];
+});
+
+setInterval(() => {
+  if (!mouse || ended) return;
+  const box = page.getBoundingClientRect();
+  const onPage = p => [p[0] - box.left, p[1] - box.top];
+  const now = [...mouse], before = path[path.length - 1];
+  path.push(now);
+  if (path.length > 20) path.shift();
+  if (before && Math.hypot(now[0] - before[0], now[1] - before[1]) > 0.5 && trail.length < 6000)
+    trail.push([onPage(before), onPage(now)]);
+
+  // Compare an old guess with what really happened, then learn from the error
+  if (pending.length >= AHEAD) {
+    const old = pending.shift();
+    if (Math.hypot(now[0] - old.from[0], now[1] - old.from[1]) > 6) {
+      guesses++;
+      if (Math.hypot(now[0] - old.guess[0], now[1] - old.guess[1]) > CLEARLY_WRONG) {
+        wrong++;
+        if (misses.length < 4000) misses.push([onPage(old.guess), onPage(now)]);
       }
-      #static-fallback h1 {
-        font-size: clamp(2rem, 6vw, 3.25rem);
-        line-height: 1.05;
-        margin: 0 0 0.5rem;
+      for (const axis of [0, 1]) {
+        let predicted = 0, size = 40;
+        old.moves.forEach((m, i) => { predicted += weights[i] * m[axis]; size += m[axis] ** 2; });
+        const error = now[axis] - old.from[axis] - predicted;
+        old.moves.forEach((m, i) => { weights[i] += RATE * error * m[axis] / size; });
       }
-      #static-fallback .sf-role {
-        color: #d8ff3e;
-        font-size: 1.15rem;
-        margin: 0 0 1.75rem;
-      }
-      #static-fallback p {
-        max-width: 46rem;
-        line-height: 1.6;
-        color: #b9bcc4;
-      }
-      #static-fallback ul {
-        padding-left: 1.1rem;
-        line-height: 1.9;
-      }
-      #static-fallback a {
-        color: #d8ff3e;
-      }
-      #consent-banner {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 9999;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem 1.25rem;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
-        background: #101218;
-        color: #e9e8e0;
-        border-top: 1px solid #d8ff3e;
-        font-family: "DM Mono", ui-monospace, monospace;
-        font-size: 0.75rem;
-        line-height: 1.5;
-      }
-      #consent-banner p {
-        margin: 0;
-        max-width: 60ch;
-        color: #b9bcc4;
-      }
-      #consent-banner .consent-actions {
-        display: flex;
-        gap: 0.5rem;
-        flex-shrink: 0;
-      }
-      #consent-banner button {
-        font: inherit;
-        cursor: pointer;
-        padding: 0.5rem 1rem;
-        border-radius: 999px;
-        border: 1px solid #d8ff3e;
-        background: transparent;
-        color: #d8ff3e;
-      }
-      #consent-banner button.accept {
-        background: #d8ff3e;
-        color: #101218;
-      }
-      #consent-banner button:focus-visible {
-        outline: 2px solid #ff6b3d;
-        outline-offset: 2px;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root">
-      <div id="static-fallback">
-        <h1>Edda Shkurti</h1>
-        <p class="sf-role">Data &amp; Software Engineer</p>
-        <p>
-          I build the connective tissue between raw data, useful software, and the people who need
-          to trust it — data platforms, analytics systems, and cloud products.
-        </p>
-        <h2>Selected work</h2>
-        <ul>
-          <li>
-            <a href="https://github.com/eddashkurti/NovaCart_Data_Platform">NovaCart Data Platform</a>
-            — Azure and Databricks medallion architecture with Delta Lake and quality checks.
-          </li>
-          <li>
-            <a href="https://github.com/eddashkurti/TechPoint_Data_Platform">TechPoint Data Platform</a>
-            — observable pipelines with schema contracts, quarantine, and lineage.
-          </li>
-          <li>
-            <a href="https://github.com/eddashkurti/PulseMetrics_SaaS_Analytics">PulseMetrics SaaS Analytics</a>
-            — retention, churn, and customer health built with DuckDB and Power BI.
-          </li>
-        </ul>
-        <h2>Contact</h2>
-        <p>
-          <a href="mailto:shkurtiedda@gmail.com">shkurtiedda@gmail.com</a> ·
-          <a href="https://github.com/eddashkurti">github.com/eddashkurti</a> ·
-          <a href="https://eddashkurti.com">eddashkurti.com</a>
-        </p>
-      </div>
-    </div>
-    <div id="consent-banner" role="region" aria-label="Analytics consent">
-      <p>
-        I use Google Analytics to see which parts of this site are useful. Nothing is collected
-        until you accept.
-      </p>
-      <div class="consent-actions">
-        <button type="button" onclick="setAnalyticsConsent('denied')">Decline</button>
-        <button type="button" class="accept" onclick="setAnalyticsConsent('granted')">Accept</button>
-      </div>
-    </div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    }
+  }
+
+  // Make a new guess from the last six movements
+  if (path.length > STEPS) {
+    const moves = [], guess = [...now], end = path.length - 1;
+    for (let i = 0; i < STEPS; i++) {
+      const a = path[end - i], b = path[end - 1 - i];
+      const move = [a[0] - b[0], a[1] - b[1]];
+      moves.push(move);
+      guess[0] += weights[i] * move[0];
+      guess[1] += weights[i] * move[1];
+    }
+    pending.push({ from: now, guess, moves });
+  }
+}, EVERY);
+
+function drawMistakes() {
+  const canvas = $('mistakes'), g = canvas.getContext('2d');
+  const scale = Math.min(1.5, window.devicePixelRatio || 1);
+  canvas.width = page.clientWidth * scale;
+  canvas.height = page.clientHeight * scale;
+  g.scale(scale, scale);
+  g.lineCap = 'round';
+  const stroke = (lines, color, width) => {
+    g.strokeStyle = color; g.lineWidth = width; g.beginPath();
+    for (const [a, b] of lines) { g.moveTo(...a); g.lineTo(...b); }
+    g.stroke();
+  };
+  stroke(trail, '#dcdcdc', 2);
+  stroke(misses, 'rgba(156, 47, 31, .35)', 1.2);
+}
+
+toggle('b-end', on => {
+  const button = $('b-end'), topBefore = button.getBoundingClientRect().top;
+  ended = on;
+  page.classList.add('instant');
+  ['b-subs', 'b-both', 'b-aside'].forEach(id => set[id](on));
+  page.classList.toggle('end', on);
+  button.textContent = on ? 'put it all back' : 'see everything this page noticed';
+  $('final').textContent = !on ? '' : guesses > 20
+    ? `While you were reading, it tried to guess where your mouse would go next. It guessed ${guesses.toLocaleString('en')} times and was clearly wrong ${wrong.toLocaleString('en')} times. Those are the thin red lines. Your mouse movements never left this page.`
+    : 'Everything in red is something that was wrong. Finding it is my favourite part.';
+  // Keep the words under the cursor where they were
+  window.scrollBy(0, button.getBoundingClientRect().top - topBefore);
+  page.classList.remove('instant');
+  if (on) drawMistakes(); else { path = []; pending = []; }
+});
+new ResizeObserver(() => { if (ended) drawMistakes(); }).observe(page);
+})();
+</script>
+</body>
 </html>
